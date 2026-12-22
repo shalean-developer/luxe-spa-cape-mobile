@@ -37,7 +37,7 @@ export async function GET() {
     }
     const services = (data.services as ApiService[])
       .filter((s) => s?.id && s?.name)
-      .map(({ id, name, description, basePriceCents, durationMinutes }) => ({ id, name, description, basePriceCents, durationMinutes }));
+      .map(({ id, name }) => ({ id, name }));
     return NextResponse.json({ ok: true, services });
   } catch (error) {
     report("services failed", error);

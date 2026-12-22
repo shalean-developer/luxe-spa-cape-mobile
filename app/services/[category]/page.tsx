@@ -46,7 +46,7 @@ export default async function CategoryPage({ params }: Props) {
           <TreatmentList items={c.treatments} />
         </div>
       </section>
-      <section className="on-dark band bg-charcoal text-sand">
+      <section className="on-dark band bg-brand text-champagne">
         <div className="wrap">
           <h2 className="!text-ivory">Getting ready</h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">

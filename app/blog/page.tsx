@@ -20,7 +20,7 @@ export default function BlogPage() {
           {POSTS.map((p) => (
             <Link key={p.slug} href={`/blog/${p.slug}`} className="group">
               <div className="relative aspect-[4/3] overflow-hidden"><Image src={p.image} alt={p.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_60%] transition-transform duration-700 group-hover:scale-[1.03]" /></div>
-              <h2 className="mt-6 !text-[1.75rem] group-hover:text-bronze">{p.title}</h2>
+              <h2 className="mt-6 !text-[1.75rem] group-hover:text-brand">{p.title}</h2>
               <p className="mt-3 text-stone">{p.excerpt}</p>
               <p className="mt-3 text-[0.95rem] text-stone">{postDate(p.date)}</p>
             </Link>

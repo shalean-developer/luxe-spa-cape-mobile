@@ -28,7 +28,7 @@ If the dev server misbehaves, stop it and use `npm run dev:fresh`.
 
 ## Booking
 
-The form reads treatments from FaraiOS and posts requests to it through `/api/booking`. Success is shown only when FaraiOS replies `ok: true`. If the treatment list cannot load, the page offers WhatsApp instead. Prices in the form come from FaraiOS; prices on the menu come from `services.ts`. Keep the two the same.
+The form reads treatments from FaraiOS and posts requests to it through `/api/booking`. Success is shown only when FaraiOS replies `ok: true`. If FaraiOS is down, or has no treatment of that name, the same form opens the full request in WhatsApp instead. Prices and durations always come from `services.ts`; FaraiOS supplies only the treatment ids and names, and its prices are ignored.
 
 The contact form has no mail service behind it. It opens the message in WhatsApp or the visitor's mail app.
 

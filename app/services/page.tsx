@@ -27,7 +27,7 @@ export default function ServicesPage() {
       <nav aria-label="Treatment categories" className="border-b border-sand bg-ivory lg:sticky lg:top-20 lg:z-20">
         <ul className="wrap flex gap-x-7 overflow-x-auto">
           {[...CATEGORIES.map((c) => [c.slug, c.name]), ["packages", "Packages"]].map(([slug, name]) => (
-            <li key={slug} className="shrink-0"><a href={`#${slug}`} className="block py-4 text-charcoal hover:text-bronze">{name}</a></li>
+            <li key={slug} className="shrink-0"><a href={`#${slug}`} className="block py-4 text-navy hover:text-brand">{name}</a></li>
           ))}
         </ul>
       </nav>

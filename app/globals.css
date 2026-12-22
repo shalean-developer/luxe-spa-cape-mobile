@@ -5,12 +5,12 @@
 @layer base {
   html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
   body { @apply bg-ivory font-sans text-[1.0625rem] leading-relaxed text-ink antialiased; overflow-x: clip; }
-  h1, h2, h3 { @apply font-serif font-normal text-charcoal; text-wrap: balance; }
+  h1, h2, h3 { @apply font-serif font-normal text-navy; text-wrap: balance; }
   h1 { font-size: clamp(2.35rem, 1.5rem + 3.4vw, 4.1rem); line-height: 1.06; }
   h2 { font-size: clamp(1.85rem, 1.4rem + 1.9vw, 2.9rem); line-height: 1.12; }
   h3 { @apply text-2xl leading-snug; }
   p { text-wrap: pretty; }
-  :focus-visible { outline: 3px solid #7D5E2E; outline-offset: 3px; }
+  :focus-visible { outline: 3px solid #1A4496; outline-offset: 3px; }
   .on-dark :focus-visible, .on-dark:focus-visible { outline-color: #DCCBB0; }
   summary { cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
@@ -21,32 +21,32 @@
   .band { @apply py-16 md:py-24; }
 
   .btn { @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-sm px-7 text-center font-medium leading-tight transition-colors duration-200; }
-  .btn-primary { @apply bg-charcoal text-ivory hover:bg-bronze; }
-  .btn-light { @apply bg-champagne text-charcoal hover:bg-white; }
-  .btn-line { @apply border border-charcoal/35 text-charcoal hover:border-charcoal hover:bg-champagne; }
+  .btn-primary { @apply bg-brand text-ivory hover:bg-navy; }
+  .btn-light { @apply bg-champagne text-navy hover:bg-white; }
+  .btn-line { @apply border border-brand/35 text-navy hover:border-brand hover:bg-champagne; }
   .btn-line-dark { @apply border border-sand/50 text-ivory hover:border-sand hover:bg-white/10; }
 
-  .link { @apply text-bronze underline decoration-gold/50 underline-offset-4 transition-colors hover:text-charcoal hover:decoration-charcoal; }
+  .link { @apply text-brand underline decoration-gold/50 underline-offset-4 transition-colors hover:text-navy hover:decoration-brand; }
   .lead { @apply text-lg leading-relaxed text-stone md:text-xl md:leading-relaxed; }
 
-  .field { @apply block min-h-[3.25rem] w-full rounded-sm border border-stone/50 bg-white px-4 py-3 text-base text-ink placeholder:text-stone/80 focus:border-bronze; }
+  .field { @apply block min-h-[3.25rem] w-full rounded-sm border border-stone/50 bg-white px-4 py-3 text-base text-ink placeholder:text-stone/80 focus:border-brand; }
   .field[aria-invalid="true"] { @apply border-2 border-[#A3341F]; }
   /* Marcellus draws "1" like a capital I, so figures are always set in the sans. */
-  .price { @apply font-sans font-medium leading-snug text-charcoal; font-variant-numeric: lining-nums tabular-nums; }
+  .price { @apply font-sans font-medium leading-snug text-navy; font-variant-numeric: lining-nums tabular-nums; }
 
-  .label { @apply mb-2 block text-[0.95rem] font-medium text-charcoal; }
+  .label { @apply mb-2 block text-[0.95rem] font-medium text-navy; }
   .error { @apply mt-2 text-[0.95rem] text-[#A3341F]; }
 
   .article { @apply text-lg text-ink; }
   .article h2 { @apply mb-4 mt-12 text-[1.75rem]; }
   .article p { @apply mb-5; }
   .article ul { @apply mb-6 list-disc space-y-2 pl-6 marker:text-gold; }
-  .article a { @apply text-bronze underline decoration-gold/50 underline-offset-4 hover:text-charcoal; }
+  .article a { @apply text-brand underline decoration-gold/50 underline-offset-4 hover:text-navy; }
 
   .strip { @apply flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4; scrollbar-width: thin; scrollbar-color: #B08D57 transparent; }
 }
 
-select.field { appearance: none; padding-right: 2.75rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%237D5E2E' stroke-width='1.6'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+select.field { appearance: none; padding-right: 2.75rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231A4496' stroke-width='1.6'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
 input[type="date"].field { appearance: none; text-align: left; }
 
 @media (prefers-reduced-motion: no-preference) {

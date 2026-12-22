@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { openingHours } from "@/content/business";
 import { todayInCapeTown } from "./booking-date";
 
 const text = (max: number) => z.string().trim().max(max);
@@ -25,7 +26,18 @@ export const bookingSchema = z.object({
   address: text(500).min(5, "Please enter the address for the visit, including the suburb."),
   notes: optional(2000),
   consentGiven: z.boolean().refine((v) => v, "Please tick the box so that we can contact you about this request."),
+}).refine((b) => !b.preferredTime || !isRealDate(b.bookingDate) || startTimes(b.bookingDate).includes(b.preferredTime), {
+  path: ["preferredTime"],
+  message: "Please choose a start time within our opening hours.",
 });
+
+export const isSunday = (date: string) => new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
+
+/** Half-hour start times within opening hours. The last start is an hour before closing. */
+export function startTimes(date: string): string[] {
+  const { open, close } = openingHours(Boolean(date) && isSunday(date));
+  return Array.from({ length: (close - 1 - open) * 2 + 1 }, (_, i) => `${String(open + Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`);
+}
 
 export type BookingInput = z.input<typeof bookingSchema>;
 export type FieldErrors = Partial<Record<keyof BookingInput, string>>;
@@ -39,4 +51,5 @@ export function fieldErrors(error: z.ZodError): FieldErrors {
   return out;
 }
 
-export type ApiService = { id: string; name: string; description?: string | null; basePriceCents?: number | null; durationMinutes?: number | null };
+/** Only the id and name are used. Prices come from src/content/services.ts. */
+export type ApiService = { id: string; name: string };

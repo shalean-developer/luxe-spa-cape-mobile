@@ -27,6 +27,10 @@ while (queue.length) {
     else if (map.has(v)) say(`same ${name} as ${map.get(v)}`);
     else map.set(v, p);
   }
+  const plain = (v = "") => v.replace(/&\w+;|&#x?\w+;/g, "x").length;
+  if (plain(pick(/<title>(.*?)<\/title>/)) > 65) say("title over 65 characters");
+  const d = plain(pick(/<meta name="description" content="([^"]*)"/));
+  if (d < 70 || d > 160) say(`description is ${d} characters`);
   for (const property of ["og:title", "og:image", "og:url"]) if (!html.includes(`property="${property}"`)) say(`no ${property}`);
   for (const [img] of html.matchAll(/<img[^>]*>/g)) {
     if (!/\salt="/.test(img)) say("image without alt");

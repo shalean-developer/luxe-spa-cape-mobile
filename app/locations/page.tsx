@@ -25,7 +25,7 @@ export default function LocationsPage() {
             <h2 className="!text-[2rem]">{r}</h2>
             <ul className="grid border-t border-sand sm:grid-cols-2 sm:gap-x-10">
               {LOCATIONS.filter((l) => l.region === r).map((l) => (
-                <li key={l.slug} className="border-b border-sand"><Link href={`/locations/${l.slug}`} className="block py-4 font-serif text-xl text-charcoal hover:text-bronze">{l.name}</Link></li>
+                <li key={l.slug} className="border-b border-sand"><Link href={`/locations/${l.slug}`} className="block py-4 font-serif text-xl text-navy hover:text-brand">{l.name}</Link></li>
               ))}
             </ul>
           </section>

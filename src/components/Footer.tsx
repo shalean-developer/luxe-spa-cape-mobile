@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Hours } from "./Hours";
 import { BUSINESS, MAIL_HREF, TEL_HREF, whatsappHref } from "@/content/business";
 import { INDEXED_LOCATIONS } from "@/content/locations";
 
-const cls = "inline-block py-1.5 text-sand transition-colors hover:text-ivory";
+const cls = "inline-block py-1.5 text-champagne transition-colors hover:text-ivory";
 
 export function Footer() {
   return (
-    <footer className="on-dark border-t border-white/15 bg-charcoal text-sand">
+    <footer className="on-dark border-t border-white/15 bg-brand text-champagne">
       <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
           <Image src="/images/rejuvenation-logo-light.png" alt={BUSINESS.name} width={420} height={330} className="h-32 w-auto" />
@@ -37,7 +38,7 @@ export function Footer() {
             <li><a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={cls}>WhatsApp</a></li>
             <li><a href={MAIL_HREF} className={`${cls} break-words`}>{BUSINESS.email}</a></li>
           </ul>
-          <p className="mt-3">{BUSINESS.hours}</p>
+          <p className="mt-3"><Hours /></p>
         </div>
       </div>
       <div className="wrap"><p className="border-t border-white/15 py-6 text-[0.95rem]">© {new Date().getFullYear()} {BUSINESS.name}, Cape Town</p></div>

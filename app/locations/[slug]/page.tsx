@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
   if (!l) return {};
   return pageMetadata({
     title: `Mobile Massage & Spa in ${l.name} | Rejuvenation`,
-    description: `${l.lead} See treatments and prices, then send a booking request.`,
+    description: `${l.lead}${l.lead.length < 100 ? " See treatments and prices, then send a booking request." : ""}`,
     path: `/locations/${l.slug}`,
     noindex: !l.indexed,
   });
@@ -48,7 +48,7 @@ export default async function LocationPage({ params }: Props) {
             <ul className="mt-4 border-t border-sand">
               {CATEGORIES.map((c) => (
                 <li key={c.slug} className="border-b border-sand">
-                  <Link href={c.page ? `/services/${c.slug}` : `/services#${c.slug}`} className="flex justify-between gap-4 py-3.5 text-charcoal hover:text-bronze"><span>{c.name}</span><span className="text-stone">from {rand(fromPrice(c))}</span></Link>
+                  <Link href={c.page ? `/services/${c.slug}` : `/services#${c.slug}`} className="flex justify-between gap-4 py-3.5 text-navy hover:text-brand"><span>{c.name}</span><span className="text-stone">from {rand(fromPrice(c))}</span></Link>
                 </li>
               ))}
             </ul>

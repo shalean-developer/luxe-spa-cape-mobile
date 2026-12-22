@@ -2,6 +2,7 @@ import Link from "next/link";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Faqs } from "@/components/Faqs";
 import { PageIntro } from "@/components/PageIntro";
+import { Hours } from "@/components/Hours";
 import { BUSINESS, MAIL_HREF, TEL_HREF, whatsappHref } from "@/content/business";
 import { CONTACT_FAQS } from "@/content/faqs";
 import { pageMetadata } from "@/lib/seo";
@@ -36,7 +37,7 @@ export default function ContactPage() {
                   <dd><a href={r.href} {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="link inline-block break-words py-1 text-xl">{r.value}</a></dd>
                 </div>
               ))}
-              <div className="border-b border-sand py-4"><dt className="text-stone">Hours</dt><dd className="py-1 text-lg">{BUSINESS.hours}</dd></div>
+              <div className="border-b border-sand py-4"><dt className="text-stone">Hours</dt><dd className="py-1 text-lg"><Hours /></dd></div>
               <div className="border-b border-sand py-4"><dt className="text-stone">Where</dt><dd className="py-1 text-lg">We are a mobile service, so we come to you. <Link href="/locations" className="link">See our areas</Link>.</dd></div>
             </dl>
             <Link href="/booking" className="btn btn-primary mt-8 w-full">Ready to book? Start here</Link>

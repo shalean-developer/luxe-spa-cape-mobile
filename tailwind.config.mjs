@@ -8,11 +8,12 @@ const config = {
         champagne: "#F1E7D6",
         sand: "#DCCBB0",
         gold: "#B08D57",
-        // Darkened gold for text: 5.4:1 on ivory.
-        bronze: "#7D5E2E",
-        charcoal: "#262321",
-        ink: "#2F2B28",
-        stone: "#5F574E",
+        // Primary. 8:1 on ivory, 7:1 under champagne text.
+        brand: "#1A4496",
+        // Headings and pressed or hovered primary.
+        navy: "#12295A",
+        ink: "#2B2F36",
+        stone: "#565A61",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],

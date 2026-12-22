@@ -2,6 +2,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import { BookingForm } from "@/components/BookingForm";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Faqs } from "@/components/Faqs";
+import { Hours } from "@/components/Hours";
 import { BUSINESS, MAIL_HREF, TEL_HREF, whatsappHref } from "@/content/business";
 import { BOOKING_FAQS } from "@/content/faqs";
 import { pageMetadata } from "@/lib/seo";
@@ -30,7 +31,7 @@ export default function BookingPage() {
               <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><MessageCircle className="h-5 w-5" aria-hidden /> WhatsApp</a>
               <a href={TEL_HREF} className="btn btn-line"><Phone className="h-4 w-4" aria-hidden /> {BUSINESS.phoneDisplay}</a>
             </div>
-            <p className="mt-6 text-stone">{BUSINESS.hours}</p>
+            <p className="mt-6 text-stone"><Hours /></p>
             <p className="mt-1"><a href={MAIL_HREF} className="link break-words">{BUSINESS.email}</a></p>
           </div>
         </aside>

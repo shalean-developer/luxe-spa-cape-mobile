@@ -4,7 +4,7 @@ import { BUSINESS, TEL_HREF, whatsappHref } from "@/content/business";
 
 export function ClosingCta({ title = "Stay in. We'll come to you.", text = "Send a booking request with your treatment, date and address. We check availability and confirm with you.", href = "/booking" }: { title?: string; text?: string; href?: string }) {
   return (
-    <section className="on-dark band bg-charcoal text-sand" aria-labelledby="cta-title">
+    <section className="on-dark band bg-brand text-champagne" aria-labelledby="cta-title">
       <div className="wrap grid items-end gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div>
           <h2 id="cta-title" className="!text-ivory">{title}</h2>

@@ -7,9 +7,9 @@ export const metadata = pageMetadata({
   path: "/terms",
 });
 
-/** Legal wording is carried over unchanged. Edit only with the owner's approval. */
+/** Carried over from the previous site. The payment wording in item 1 was changed on the owner's instruction, December 2026. */
 const TERMS = [
-  { title: "Booking and Payment", text: "All bookings must be made in advance via our website, phone, or WhatsApp. Full payment is required at the time of booking. We accept card payments through secure payment gateways." },
+  { title: "Booking and Payment", text: "All bookings must be made in advance via our website, phone, or WhatsApp. Payment for standard home visits is due at the time of service. A deposit may be required for peak dates, bookings that need more than one therapist, and destination bookings. We accept major cards, cash and agreed EFT payments." },
   { title: "Cancellation Policy", text: "Cancellations must be made at least 24 hours before the scheduled appointment. Cancellations made less than 24 hours in advance will incur a 50% cancellation fee. No-shows will be charged the full service amount." },
   { title: "Service Area", text: "We provide mobile spa services throughout Cape Town's premium areas including Camps Bay, Clifton, Constantia, Bishopscourt, Fresnaye, and surrounding suburbs. A travel fee may apply for locations outside our primary service area." },
   { title: "Service Requirements", text: "Clients must provide a suitable, clean space for treatments. For massage services, a quiet room with adequate space is required. Clients must inform us of any health conditions, allergies, or concerns prior to treatment." },

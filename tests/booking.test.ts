@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET, POST } from "../app/api/booking/route";
-import { bookingSchema } from "@/lib/booking";
+import { bookingSchema, startTimes } from "@/lib/booking";
 import { todayInCapeTown } from "@/lib/booking-date";
 
 const valid = { customerName: "Test Person", customerEmail: "test@example.com", customerPhone: "", serviceId: "svc-1", service: "Swedish Massage", bookingDate: "2099-01-15", preferredTime: "10:30", address: "1 Test Road, Sea Point", notes: "", consentGiven: true };
@@ -23,6 +23,15 @@ describe("booking validation", () => {
   it("accepts today in Cape Town, even when it is still yesterday in UTC", () => {
     expect(todayInCapeTown(new Date("2026-12-21T22:30:00Z"))).toBe("2026-12-22");
     expect(bookingSchema.safeParse({ ...valid, bookingDate: todayInCapeTown() }).success).toBe(true);
+  });
+});
+
+describe("start times", () => {
+  it("follow opening hours", () => {
+    const [sat, sun] = [startTimes("2027-01-09"), startTimes("2027-01-10")];
+    expect([sat[0], sat.at(-1)]).toEqual(["09:00", "19:00"]);
+    expect([sun[0], sun.at(-1)]).toEqual(["10:00", "17:00"]);
+    expect(bookingSchema.safeParse({ ...valid, bookingDate: "2099-01-04", preferredTime: "19:00" }).success).toBe(false);
   });
 });
 
@@ -82,7 +91,7 @@ describe("GET /api/booking", () => {
     vi.stubGlobal("fetch", upstream(200, { ok: true, services: [{ id: "1", name: "Swedish Massage", basePriceCents: 45000, internal: "x" }, { id: "", name: "Broken" }] }));
     const data = await (await GET()).json();
     expect(data.services).toHaveLength(1);
-    expect(data.services[0]).not.toHaveProperty("internal");
+    expect(data.services[0]).toEqual({ id: "1", name: "Swedish Massage" });
   });
   it("reports an outage", async () => {
     vi.stubGlobal("fetch", upstream(503, "down"));

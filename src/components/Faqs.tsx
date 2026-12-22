@@ -16,9 +16,9 @@ export function Faqs({ items, title = "Good to know", intro, schema = true }: { 
         <div className="border-t border-sand">
           {items.map((f) => (
             <details key={f.q} className="group border-b border-sand">
-              <summary className="flex min-h-[3.5rem] items-center justify-between gap-6 py-5 text-lg font-medium text-charcoal hover:text-bronze">
+              <summary className="flex min-h-[3.5rem] items-center justify-between gap-6 py-5 text-lg font-medium text-navy hover:text-brand">
                 {f.q}
-                <Plus className="h-5 w-5 shrink-0 text-bronze transition-transform duration-200 group-open:rotate-45" aria-hidden />
+                <Plus className="h-5 w-5 shrink-0 text-brand transition-transform duration-200 group-open:rotate-45" aria-hidden />
               </summary>
               <p className="max-w-prose pb-6 text-stone">{f.a}</p>
             </details>

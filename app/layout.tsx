@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#FAF6EE", width: "device-width", initialScale: 1 };
 
 // A mobile business: no street address is published, so none is claimed.
-// No rating, review or opening-hours data is included until it is verified.
+// No rating or review data is included without evidence.
 const business = {
   "@context": "https://schema.org",
   "@type": "HealthAndBeautyBusiness",
@@ -45,6 +45,10 @@ const business = {
   email: BUSINESS.email,
   telephone: BUSINESS.phoneE164,
   description: "Mobile massage, facials and nail treatments at homes, hotels and guest accommodation in Cape Town and selected Winelands areas.",
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "20:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "10:00", closes: "18:00" },
+  ],
   areaServed: [{ "@type": "City", name: "Cape Town" }, ...INDEXED_LOCATIONS.map((l) => ({ "@type": "Place", name: `${l.name}, Cape Town` }))],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -58,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-ZA" className={`${sans.variable} ${serif.variable}`}>
       <body>
         <JsonLd data={business} />
-        <a href="#main" className="sr-only z-50 bg-charcoal px-5 py-3 text-ivory focus:not-sr-only focus:absolute focus:left-4 focus:top-4">Skip to content</a>
+        <a href="#main" className="sr-only z-50 bg-brand px-5 py-3 text-ivory focus:not-sr-only focus:absolute focus:left-4 focus:top-4">Skip to content</a>
         <Header />
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />

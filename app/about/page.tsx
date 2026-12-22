@@ -32,7 +32,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="on-dark band bg-charcoal text-sand">
+      <section className="on-dark band bg-brand text-champagne">
         <div className="wrap">
           <h2 className="!text-ivory">What you can expect from us</h2>
           <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
@@ -40,7 +40,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <div className="[&>section]:!bg-champagne [&>section]:!text-stone [&_h2]:!text-charcoal [&_.btn-light]:!bg-charcoal [&_.btn-light]:!text-ivory [&_.btn-line-dark]:!border-charcoal/40 [&_.btn-line-dark]:!text-charcoal [&_p_a]:!text-charcoal"><ClosingCta title="Make some room for yourself" /></div>
+      <div className="[&>section]:!bg-champagne [&>section]:!text-stone [&_h2]:!text-navy [&_.btn-light]:!bg-brand [&_.btn-light]:!text-ivory [&_.btn-line-dark]:!border-brand/40 [&_.btn-line-dark]:!text-navy [&_p_a]:!text-navy"><ClosingCta title="Make some room for yourself" /></div>
     </>
   );
 }

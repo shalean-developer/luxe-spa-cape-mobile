@@ -51,7 +51,7 @@ export default function HomePage() {
                   <Image src={c.page!.image} alt={c.page!.imageAlt} fill sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                 </div>
                 <div className="mt-5 flex items-baseline justify-between gap-4">
-                  <h3 className="!text-[1.75rem] group-hover:text-bronze">{c.name}</h3>
+                  <h3 className="!text-[1.75rem] group-hover:text-brand">{c.name}</h3>
                   <p className="whitespace-nowrap text-stone">from {rand(fromPrice(c))}</p>
                 </div>
                 <p className="mt-2 text-stone">{c.text}</p>
@@ -62,7 +62,7 @@ export default function HomePage() {
             {others.map((c) => (
               <li key={c.slug} className="border-b border-sand">
                 <Link href={`/services#${c.slug}`} className="group flex items-baseline justify-between gap-4 py-5">
-                  <span className="font-serif text-xl text-charcoal group-hover:text-bronze">{c.name}</span>
+                  <span className="font-serif text-xl text-navy group-hover:text-brand">{c.name}</span>
                   <span className="whitespace-nowrap text-stone">from {rand(fromPrice(c))}</span>
                 </Link>
               </li>
@@ -71,7 +71,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="on-dark bg-charcoal text-sand" aria-labelledby="visit-title">
+      <section className="on-dark bg-brand text-champagne" aria-labelledby="visit-title">
         <div className="wrap band">
           <h2 id="visit-title" className="max-w-[20ch] !text-ivory">How a visit works</h2>
           <ol className="mt-12 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
@@ -124,7 +124,7 @@ export default function HomePage() {
           <dl className="border-t border-sand">
             {REGIONS.map((r) => (
               <div key={r} className="grid gap-1 border-b border-sand py-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6">
-                <dt className="font-serif text-xl leading-snug text-charcoal">{r}</dt>
+                <dt className="font-serif text-xl leading-snug text-navy">{r}</dt>
                 <dd className="flex flex-wrap gap-x-5">
                   {LOCATIONS.filter((l) => l.region === r).map((l) => (
                     <Link key={l.slug} href={`/locations/${l.slug}`} className="link py-1.5">{l.name}</Link>

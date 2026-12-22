@@ -14,7 +14,7 @@ export const BOOKING_FAQS: Faq[] = [
   { q: "What should I put in the notes?", a: "Gate codes or reception instructions, parking, the pressure you like, and anything we should know about your health, such as allergies, injuries or pregnancy." },
   { q: "Can I book more than one treatment?", a: "Yes. Choose the main treatment, then list the others in the notes. We will confirm the total time and price." },
   { q: "Can I change my treatment later?", a: "Usually, if you let us know in good time. A different treatment may change the price or the length of the visit, and we will confirm that with you first." },
-  { q: "How do I pay?", a: "Payment is described in our terms and conditions, and we confirm the amount and method with your booking." },
+  { q: "How do I pay?", a: "Standard home visits are paid for at the time of service. We accept major cards, cash and agreed EFT. Busy dates and bookings that need more than one therapist may need a deposit, and we will tell you before you commit." },
 ];
 
 export const CONTACT_FAQS: Faq[] = [

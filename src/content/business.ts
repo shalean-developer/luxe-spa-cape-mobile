@@ -10,13 +10,8 @@ export const BUSINESS = {
   phoneE164: "+27681849866",
   whatsapp: "27681849866",
   email: "info@luxurymspa.co.za",
-  /**
-   * TO CONFIRM: the previous site published two sets of hours. The footer and
-   * booking page said 7am to 9pm daily; the contact page said Mon–Sat 9am to
-   * 8pm and Sun 10am to 6pm. The first is used everywhere until confirmed,
-   * and hours are left out of structured data.
-   */
-  hours: "Monday to Sunday, 7am to 9pm",
+  /** Confirmed by the owner, December 2026. */
+  hours: ["Monday to Saturday, 9am to 8pm", "Sunday, 10am to 6pm"],
 } as const;
 
 export const TEL_HREF = `tel:${BUSINESS.phoneE164}`;
@@ -25,3 +20,6 @@ export const MAIL_HREF = `mailto:${BUSINESS.email}`;
 export function whatsappHref(message = "Hi, I'd like to book a mobile spa treatment.") {
   return `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
 }
+
+/** Opening and closing hour on the 24-hour clock. */
+export const openingHours = (sunday: boolean) => (sunday ? { open: 10, close: 18 } : { open: 9, close: 20 });
