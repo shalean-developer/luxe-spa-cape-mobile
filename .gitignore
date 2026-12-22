@@ -24,3 +24,4 @@ luxe-spa-next
 *.njsproj
 *.sln
 *.sw?
+*.tsbuildinfo

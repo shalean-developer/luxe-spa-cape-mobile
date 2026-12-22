@@ -1,118 +1,47 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Phone, Mail, MapPin, Instagram, Facebook, MessageCircle, Clock } from "lucide-react";
+import { Hours } from "./Hours";
+import { BUSINESS, MAIL_HREF, TEL_HREF, whatsappHref } from "@/content/business";
+import { INDEXED_LOCATIONS } from "@/content/locations";
 
-const WHATSAPP_HREF =
-  "https://wa.me/27681849866?text=Hi%2C%20I'd%20like%20to%20book%20a%20massage%20treatment%20at%20home";
+const cls = "inline-block py-1.5 text-champagne transition-colors hover:text-ivory";
 
-const QUICK_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Locations", href: "/locations" },
-  { label: "About", href: "/about" },
-  { label: "Book Now", href: "/booking" },
-  { label: "Contact", href: "/contact" },
-  { label: "Terms & Conditions", href: "/terms" },
-] as const;
-
-const Footer = () => {
+export function Footer() {
   return (
-    <footer className="bg-[hsl(221,39%,11%)] text-white">
-      <div className="container mx-auto px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
-          <div className="space-y-5">
-            <Link href="/">
-              <img
-                src="/images/rejuvenation-logo.png"
-                alt="Rejuvenation Mobile Massage"
-                className="h-12 w-auto object-contain brightness-0 invert"
-              />
-            </Link>
-            <p className="text-sm leading-relaxed text-white/65">
-              Cape Town&apos;s premier mobile spa. Professional massage, facials, and nails — brought to your doorstep.
-            </p>
-            <div className="flex gap-3">
-              {[
-                { href: "https://instagram.com", label: "Instagram", Icon: Instagram },
-                { href: "https://facebook.com", label: "Facebook", Icon: Facebook },
-              ].map(({ href, label, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition-colors hover:bg-secondary hover:text-white"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h3 className="mb-5 text-xs font-bold uppercase tracking-widest text-white/50">Quick Links</h3>
-            <ul className="space-y-3">
-              {QUICK_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/70 transition-colors hover:text-white">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="mb-5 text-xs font-bold uppercase tracking-widest text-white/50">Contact</h3>
-            <ul className="space-y-4">
-              {[
-                { href: "tel:0681849866", Icon: Phone, text: "068 184 9866" },
-                { href: WHATSAPP_HREF, Icon: MessageCircle, text: "WhatsApp us", external: true },
-                { href: "mailto:info@luxurymspa.co.za", Icon: Mail, text: "info@luxurymspa.co.za" },
-              ].map(({ href, Icon, text, external }) => (
-                <li key={text}>
-                  <a
-                    href={href}
-                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="flex items-center gap-3 text-sm text-white/70 transition-colors hover:text-white"
-                  >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    {text}
-                  </a>
-                </li>
-              ))}
-              <li className="flex items-start gap-3 text-sm text-white/70">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10">
-                  <MapPin className="h-4 w-4" />
-                </span>
-                Cape Town, South Africa
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="mb-5 text-xs font-bold uppercase tracking-widest text-white/50">Hours</h3>
-            <div className="flex items-start gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary/30">
-                <Clock className="h-4 w-4 text-secondary" />
-              </span>
-              <div className="text-sm">
-                <p className="text-white/70">Mon–Sun</p>
-                <p className="mt-0.5 text-lg font-bold text-white">7:00 AM – 9:00 PM</p>
-                <p className="mt-2 text-xs text-white/50">We come to you!</p>
-              </div>
-            </div>
-          </div>
+    <footer className="on-dark border-t border-white/15 bg-brand text-champagne">
+      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+        <div>
+          <Image src="/images/rejuvenation-logo-light.png" alt={BUSINESS.name} width={420} height={330} className="h-32 w-auto" />
+          <p className="mt-5 max-w-[30ch]">Massage, facials and nails at your home, hotel or guest house in Cape Town.</p>
         </div>
-
-        <div className="mt-12 border-t border-white/10 pt-8 text-center text-sm text-white/40">
-          <p>&copy; {new Date().getFullYear()} Rejuvenation Mobile Massage. All rights reserved.</p>
+        <nav aria-label="Footer">
+          <h2 className="mb-3 !text-xl !text-ivory">Visit</h2>
+          <ul>
+            {[["Treatments", "/services"], ["Book", "/booking"], ["Gallery", "/gallery"], ["About", "/about"], ["Guides", "/blog"], ["Terms", "/terms"]].map(([label, href]) => (
+              <li key={href}><Link href={href} className={cls}>{label}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Areas">
+          <h2 className="mb-3 !text-xl !text-ivory">Areas</h2>
+          <ul>
+            {INDEXED_LOCATIONS.slice(0, 5).map((l) => (
+              <li key={l.slug}><Link href={`/locations/${l.slug}`} className={cls}>{l.name}</Link></li>
+            ))}
+            <li><Link href="/locations" className={cls}>All areas</Link></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 className="mb-3 !text-xl !text-ivory">Talk to us</h2>
+          <ul>
+            <li><a href={TEL_HREF} className={cls}>{BUSINESS.phoneDisplay}</a></li>
+            <li><a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={cls}>WhatsApp</a></li>
+            <li><a href={MAIL_HREF} className={`${cls} break-words`}>{BUSINESS.email}</a></li>
+          </ul>
+          <p className="mt-3"><Hours /></p>
         </div>
       </div>
+      <div className="wrap"><p className="border-t border-white/15 py-6 text-[0.95rem]">© {new Date().getFullYear()} {BUSINESS.name}, Cape Town</p></div>
     </footer>
   );
-};
-
-export default Footer;
+}

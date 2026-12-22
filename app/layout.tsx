@@ -1,53 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import Providers from "@/components/Providers";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import WhatsAppWidget from "@/components/WhatsAppWidget";
-import { FaraiosScripts } from "@/components/FaraiosScripts";
-import { JsonLd } from "./json-ld";
-import { getSiteMetadataConfig } from "@/lib/siteMetadata";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
+import { MobileBar } from "@/components/MobileBar";
+import { BUSINESS } from "@/content/business";
+import { CATEGORIES } from "@/content/services";
+import { INDEXED_LOCATIONS } from "@/content/locations";
+import { absoluteUrl } from "@/lib/seo";
+import { getCanonicalSiteUrl } from "@/lib/siteOrigin";
 
-const site = getSiteMetadataConfig();
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
+// Self-hosted so that builds and first paint do not depend on Google Fonts.
+const sans = localFont({ src: "../src/fonts/hanken-grotesk-latin-wght-normal.woff2", variable: "--font-sans", weight: "100 900", display: "swap" });
+const serif = localFont({ src: "../src/fonts/marcellus-latin-400-normal.woff2", variable: "--font-serif", weight: "400", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.siteUrl),
-  title: {
-    default: site.defaultTitle,
-    template: `%s | ${site.siteName}`,
-  },
-  description: site.defaultDescription,
-  authors: [{ name: site.author }],
-  creator: site.author,
-  openGraph: {
-    type: "website",
-    locale: "en_ZA",
-    url: site.siteUrl,
-    siteName: site.siteName,
-    title: site.defaultTitle,
-    description: site.defaultDescription,
-    images: [{ url: site.defaultOgImageUrl, width: 1200, height: 630, alt: site.siteName }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: site.defaultTitle,
-    description: site.defaultDescription,
-    images: [site.defaultOgImageUrl],
-  },
+  metadataBase: new URL(getCanonicalSiteUrl()),
+  title: { default: BUSINESS.siteName, template: `%s | ${BUSINESS.name}` },
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -57,34 +27,46 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
-  verification: {
-    google: "8RmmQRWM_xWTt3198_6RXjO61xMfGSm5LlYp0Cz31XQ",
-  },
+  verification: { google: "8RmmQRWM_xWTt3198_6RXjO61xMfGSm5LlYp0Cz31XQ" },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
+export const viewport: Viewport = { themeColor: "#FAF6EE", width: "device-width", initialScale: 1 };
+
+// A mobile business: no street address is published, so none is claimed.
+// No rating or review data is included without evidence.
+const business = {
+  "@context": "https://schema.org",
+  "@type": "HealthAndBeautyBusiness",
+  "@id": absoluteUrl("/#organization"),
+  name: BUSINESS.siteName,
+  url: getCanonicalSiteUrl(),
+  logo: absoluteUrl("/images/rejuvenation-logo.png"),
+  image: absoluteUrl("/og-image.jpg"),
+  email: BUSINESS.email,
+  telephone: BUSINESS.phoneE164,
+  description: "Mobile massage, facials and nail treatments at homes, hotels and guest accommodation in Cape Town and selected Winelands areas.",
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "20:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "10:00", closes: "18:00" },
   ],
-  width: "device-width",
-  initialScale: 1,
+  areaServed: [{ "@type": "City", name: "Cape Town" }, ...INDEXED_LOCATIONS.map((l) => ({ "@type": "Place", name: `${l.name}, Cape Town` }))],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Mobile spa treatments",
+    itemListElement: CATEGORIES.map((c) => ({ "@type": "OfferCatalog", name: c.name, url: absoluteUrl(c.page ? `/services/${c.slug}` : `/services#${c.slug}`) })),
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="min-h-screen antialiased">
-        <JsonLd />
-        <Providers>
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-            <WhatsAppWidget />
-          </div>
-        </Providers>
-        <FaraiosScripts />
+    <html lang="en-ZA" className={`${sans.variable} ${serif.variable}`}>
+      <body>
+        <JsonLd data={business} />
+        <a href="#main" className="sr-only z-50 bg-brand px-5 py-3 text-ivory focus:not-sr-only focus:absolute focus:left-4 focus:top-4">Skip to content</a>
+        <Header />
+        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+        <Footer />
+        <MobileBar />
       </body>
     </html>
   );
