@@ -2,152 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
-All colors MUST be HSL.
-*/
-
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 221 39% 11%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 221 39% 11%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 221 39% 11%;
-
-    --primary: 221 83% 33%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 217 91% 60%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-
-    --accent: 43 74% 66%;
-    --accent-foreground: 221 39% 11%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 33%;
-
-    --radius: 1rem;
-
-    --luxury-gradient: linear-gradient(
-      135deg,
-      hsl(221 83% 33%) 0%,
-      hsl(217 91% 60%) 100%
-    );
-    --luxury-glow: 0 10px 40px -10px hsl(221 83% 33% / 0.3);
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 221 39% 11%;
-    --foreground: 0 0% 98%;
-
-    --card: 221 39% 11%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 221 39% 11%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 221 83% 33%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 215 25% 27%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 43 74% 66%;
-    --accent-foreground: 221 39% 11%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 215 25% 27%;
-    --input: 215 25% 27%;
-    --ring: 217 91% 60%;
-    --sidebar-background: 221 39% 11%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 217 91% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 215 25% 27%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 215 25% 27%;
-    --sidebar-ring: 217 91% 60%;
-  }
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ivory font-sans text-[1.0625rem] leading-relaxed text-ink antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-serif font-normal text-charcoal; text-wrap: balance; }
+  h1 { font-size: clamp(2.35rem, 1.5rem + 3.4vw, 4.1rem); line-height: 1.06; }
+  h2 { font-size: clamp(1.85rem, 1.4rem + 1.9vw, 2.9rem); line-height: 1.12; }
+  h3 { @apply text-2xl leading-snug; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid #7D5E2E; outline-offset: 3px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: #DCCBB0; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
+  .band { @apply py-16 md:py-24; }
 
-  body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  }
+  .btn { @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-sm px-7 text-center font-medium leading-tight transition-colors duration-200; }
+  .btn-primary { @apply bg-charcoal text-ivory hover:bg-bronze; }
+  .btn-light { @apply bg-champagne text-charcoal hover:bg-white; }
+  .btn-line { @apply border border-charcoal/35 text-charcoal hover:border-charcoal hover:bg-champagne; }
+  .btn-line-dark { @apply border border-sand/50 text-ivory hover:border-sand hover:bg-white/10; }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-serif), serif;
-    font-weight: 700;
-  }
+  .link { @apply text-bronze underline decoration-gold/50 underline-offset-4 transition-colors hover:text-charcoal hover:decoration-charcoal; }
+  .lead { @apply text-lg leading-relaxed text-stone md:text-xl md:leading-relaxed; }
+
+  .field { @apply block min-h-[3.25rem] w-full rounded-sm border border-stone/50 bg-white px-4 py-3 text-base text-ink placeholder:text-stone/80 focus:border-bronze; }
+  .field[aria-invalid="true"] { @apply border-2 border-[#A3341F]; }
+  /* Marcellus draws "1" like a capital I, so figures are always set in the sans. */
+  .price { @apply font-sans font-medium leading-snug text-charcoal; font-variant-numeric: lining-nums tabular-nums; }
+
+  .label { @apply mb-2 block text-[0.95rem] font-medium text-charcoal; }
+  .error { @apply mt-2 text-[0.95rem] text-[#A3341F]; }
+
+  .article { @apply text-lg text-ink; }
+  .article h2 { @apply mb-4 mt-12 text-[1.75rem]; }
+  .article p { @apply mb-5; }
+  .article ul { @apply mb-6 list-disc space-y-2 pl-6 marker:text-gold; }
+  .article a { @apply text-bronze underline decoration-gold/50 underline-offset-4 hover:text-charcoal; }
+
+  .strip { @apply flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4; scrollbar-width: thin; scrollbar-color: #B08D57 transparent; }
 }
 
-@layer utilities {
-  .luxury-gradient {
-    background: var(--luxury-gradient);
-  }
+select.field { appearance: none; padding-right: 2.75rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%237D5E2E' stroke-width='1.6'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+input[type="date"].field { appearance: none; text-align: left; }
 
-  .luxury-glow {
-    box-shadow: var(--luxury-glow);
-  }
-
-  .transition-smooth {
-    transition: var(--transition-smooth);
-  }
-
-  .animate-fade-in {
-    animation: fade-in 0.6s ease-out;
-  }
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .settle { animation: settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 }
+@keyframes rise { from { transform: translateY(14px); } }
+@keyframes settle { from { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

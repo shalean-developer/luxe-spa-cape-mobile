@@ -1,153 +1,45 @@
-# Rejuvenation Mobile Massage – Cape Town
+# Rejuvenation Mobile Massage, Cape Town
 
-A premium mobile spa booking platform built with Next.js, designed for performance, SEO, and high conversion.
+Marketing and booking-request site for a mobile spa. Next.js 15 (App Router), React 18, TypeScript and Tailwind CSS.
 
----
-
-## 🚀 Project Overview
-
-Rejuvenation Mobile Massage allows customers in Cape Town to book at-home spa treatments including massages, facials, and nail services.
-
-The platform is optimized for:
-
-* Fast performance
-* SEO ranking
-* Mobile-first user experience
-* High booking conversion
-
----
-
-## 🧱 Tech Stack
-
-* Next.js (App Router)
-* React (Server + Client Components)
-* TypeScript
-* Tailwind CSS
-* shadcn-ui
-
----
-
-## 📁 Project Structure
-
-```
-app/                # Routes (App Router)
-  page.tsx          # Homepage
-  booking/          # Booking page
-  services/         # Services pages
-
-src/
-  components/       # UI components
-  site-pages/       # Page compositions
-  lib/              # Utilities
-
-public/
-  images/           # Static assets
-```
-
----
-
-## ⚙️ Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone <YOUR_GIT_URL>
-cd luxe-spa-cape-mobile
-```
-
-### 2. Install dependencies
+## Run it
 
 ```bash
 npm install
+npm run dev          # http://localhost:3000
+npm run check        # lint, types, tests and production build
+npm start            # serve the build
+npm run check:site   # crawl the running build for broken links, images and SEO faults
 ```
 
-### 3. Run development server
+If the dev server misbehaves, stop it and use `npm run dev:fresh`.
 
-```bash
-npm run dev
-```
+## Where things live
 
-Open:
+| Path | Purpose |
+| --- | --- |
+| `src/content/business.ts` | Phone, email, hours. The only place to change them |
+| `src/content/services.ts` | Treatments, prices, durations, packages |
+| `src/content/locations.ts` | The 27 area pages, and which are indexed |
+| `src/content/faqs.ts`, `posts.ts`, `gallery.ts` | FAQs, guides, photos |
+| `src/lib/booking.ts` | Booking validation, shared by the form and the API |
+| `app/api/booking/route.ts` | Server proxy to FaraiOS |
+| `tailwind.config.mjs`, `app/globals.css` | Colours, type and shared styles |
 
-```
-http://localhost:3000
-```
+## Booking
 
-If you hit a stale cache or dev server errors, use a clean start:
+The form reads treatments from FaraiOS and posts requests to it through `/api/booking`. Success is shown only when FaraiOS replies `ok: true`. If the treatment list cannot load, the page offers WhatsApp instead. Prices in the form come from FaraiOS; prices on the menu come from `services.ts`. Keep the two the same.
 
-```bash
-npm run dev:fresh
-```
+The contact form has no mail service behind it. It opens the message in WhatsApp or the visitor's mail app.
 
-### Internal Server Error (500) in dev
+## Environment
 
-Usually a **broken or half-deleted `.next` folder** (Windows + webpack cache). This project disables webpack’s **persistent disk cache in development** to reduce that.
+See `.env.example`. Both values are public identifiers with working defaults.
 
-**Do this:**
+## Content rules
 
-1. Stop **every** `next dev` (all terminals) — only one dev server on port 3000.
-2. Do **not** run `npm run clean` while `next dev` is still running (two terminals will delete files out from under the server).
-3. Start again: `npm run dev:fresh`, wait until you see **“Compiled /”** (or “Ready”), then open the site.
+Do not publish ratings, testimonials, qualifications or 24/7 claims without evidence; `tests/content.test.ts` checks for the common ones. Area pages stay `noindex` until they have real local content (see `docs/seo`). To index one, set `indexed: true` in `locations.ts` and remove its path from `heldLocationPaths` in `next.config.mjs`.
 
-If it still fails, exclude the project folder from aggressive real-time antivirus scanning of `.next` (common on Windows).
+## Deployment
 
----
-
-## 🔐 Environment Variables
-
-Create a `.env.local` file:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-PAYSTACK_SECRET_KEY=
-```
-
-Public client keys use the `NEXT_PUBLIC_` prefix. Keep secrets (e.g. Paystack) server-only.
-
----
-
-## 🌍 SEO & Performance
-
-* Server Components used for minimal JS
-* Optimized images via Next.js
-* Structured metadata + Open Graph
-* Location-based SEO pages (Cape Town suburbs)
-
----
-
-## 📦 Deployment
-
-Recommended:
-
-* Vercel (best for Next.js)
-
-```bash
-npm run build
-npm start
-```
-
----
-
-## 📌 Roadmap
-
-* [ ] Booking system (Supabase)
-* [ ] Payment integration (Paystack)
-* [ ] Admin dashboard
-* [ ] Customer notifications
-
----
-
-## 🧠 Notes
-
-* This project was migrated from Vite → Next.js
-* Uses App Router (no React Router)
-* Tailwind configured via `app/globals.css`
-
----
-
-## 📞 Business Goal
-
-To become the leading mobile spa booking platform in Cape Town by combining luxury branding with seamless online booking.
-
----
+Vercel deploys every push: `main` goes to production, any other branch gets a preview. To roll back, promote the previous deployment in Vercel, or revert the merge commit on `main`.

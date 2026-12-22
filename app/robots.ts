@@ -1,18 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getCanonicalSiteUrl } from "@/lib/siteOrigin";
+import { absoluteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const canonical = getCanonicalSiteUrl();
-
-  return {
-    rules: [
-      { userAgent: "Googlebot", allow: "/" },
-      { userAgent: "Bingbot", allow: "/" },
-      { userAgent: "Twitterbot", allow: "/" },
-      { userAgent: "facebookexternalhit", allow: "/" },
-      { userAgent: "*", allow: "/" },
-    ],
-    host: new URL(canonical).host,
-    sitemap: `${canonical}/sitemap.xml`,
-  };
+  return { rules: { userAgent: "*", allow: "/", disallow: "/api/" }, sitemap: absoluteUrl("/sitemap.xml") };
 }

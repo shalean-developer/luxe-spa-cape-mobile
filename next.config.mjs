@@ -1,4 +1,4 @@
-/** @type {import('next').NextConfig} */
+// Kept in step with src/content/locations.ts by tests/content.test.ts.
 const heldLocationPaths = [
   "/locations/bantry-bay",
   "/locations/bishopscourt",
@@ -21,7 +21,9 @@ const heldLocationPaths = [
   "/locations/tokai",
 ];
 
+/** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -57,15 +59,21 @@ const nextConfig = {
   },
 
   async headers() {
-    return heldLocationPaths.map((source) => ({
-      source,
-      headers: [
-        {
-          key: "X-Robots-Tag",
-          value: "noindex, follow",
-        },
-      ],
-    }));
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      ...heldLocationPaths.map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      })),
+    ];
   },
 
   webpack: (config, { dev }) => {
